@@ -263,11 +263,11 @@ function renderDataTable() {
     const quality = airQuality(row.value);
     const kindLabel = row.kindKey === "forecast" ? "พยากรณ์" : "ย้อนหลัง";
     return `<tr>
-      <td>${district.name}</td>
-      <td>${row.date}</td>
-      <td><span class="table-kind ${row.kindKey}">${kindLabel}</span></td>
-      <td>${row.value.toFixed(row.value % 1 ? 1 : 0)}</td>
-      <td><span style="color:${quality.color}; font-weight:700">${quality.label}</span></td>
+      <td data-label="พื้นที่">${district.name}</td>
+      <td data-label="วันที่">${row.date}</td>
+      <td data-label="ประเภท"><span class="table-kind ${row.kindKey}">${kindLabel}</span></td>
+      <td data-label="PM2.5">${row.value.toFixed(row.value % 1 ? 1 : 0)}</td>
+      <td data-label="คุณภาพอากาศ"><span style="color:${quality.color}; font-weight:700">${quality.label}</span></td>
     </tr>`;
   }).join("");
 }
