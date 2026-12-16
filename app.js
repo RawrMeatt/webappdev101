@@ -220,8 +220,6 @@ function renderChart(values, predictions) {
   }).join("");
   const mobileLabelIndexes = new Set([
     0,
-    Math.floor((shown.length - 1) / 2),
-    shown.length - 1,
     allValues.length - 1
   ]);
   const labels = allValues.map((_, index) => index).filter((index) => isMobile
