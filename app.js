@@ -25,6 +25,8 @@ const state = { province: "พะเยา", district: "mueang_phayao", days: 14
 const $ = (selector) => document.querySelector(selector);
 const chart = $("#trend-chart");
 const tooltip = $("#chart-tooltip");
+let chartValues = [];
+let chartPredictions = [];
 
 function dayDate(offset) {
   const date = new Date();
@@ -192,12 +194,14 @@ function svgPath(points) {
 }
 
 function renderChart(values, predictions) {
+  chartValues = values;
+  chartPredictions = predictions;
   const shown = values.slice(-state.days);
   const historyStart = values.length - shown.length;
   const isMobile = window.matchMedia("(max-width: 600px)").matches;
-  chart.setAttribute("viewBox", isMobile ? "0 0 360 270" : "0 0 960 310");
+  chart.setAttribute("viewBox", isMobile ? "0 0 360 240" : "0 0 960 310");
   const plot = isMobile
-    ? { left: 38, right: 348, top: 18, bottom: 220 }
+    ? { left: 38, right: 348, top: 18, bottom: 190 }
     : { left: 48, right: 936, top: 20, bottom: 258 };
   const allValues = [...shown, ...predictions];
   const max = Math.max(50, Math.ceil(Math.max(...allValues) / 10) * 10 + 10);
@@ -386,6 +390,10 @@ document.querySelectorAll(".table-tab").forEach((button) => {
 $("#about-button").addEventListener("click", () => $("#about-dialog").showModal());
 $("#today-label").textContent = fullDate(new Date());
 update();
+
+window.matchMedia("(max-width: 600px)").addEventListener("change", () => {
+  if (chartValues.length) renderChart(chartValues, chartPredictions);
+});
 
 const refreshInterval = 30 * 60 * 1000;
 setInterval(() => update(), refreshInterval);
