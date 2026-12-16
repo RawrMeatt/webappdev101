@@ -218,15 +218,14 @@ function renderChart(values, predictions) {
     const position = y(tick);
     return `<line class="chart-grid" x1="${plot.left}" y1="${position}" x2="${plot.right}" y2="${position}"/><text class="chart-y-label" x="${plot.left - 12}" y="${position + 3}" text-anchor="end">${tick}</text>`;
   }).join("");
-  const mobileLabelIndexes = new Set([
-    0,
-    allValues.length - 1
-  ]);
-  const labels = allValues.map((_, index) => index).filter((index) => isMobile
-    ? mobileLabelIndexes.has(index)
-    : index === 0 || index === shown.length - 1 || index === allValues.length - 1 || (state.days >= 14 && index % 4 === 0)).map((index) => {
+  const labelCount = isMobile ? 3 : 6;
+  const labelIndexes = new Set(Array.from({ length: labelCount }, (_, index) =>
+    Math.round(index * (allValues.length - 1) / (labelCount - 1))
+  ));
+  const labels = allValues.map((_, index) => index).filter((index) => labelIndexes.has(index)).map((index) => {
     const offset = index < shown.length ? historyStart + index - 29 : index - shown.length + 1;
-    return `<text class="chart-x-label" x="${x(index)}" y="${plot.bottom + 27}" text-anchor="middle">${formatDate(dayDate(offset))}</text>`;
+    const anchor = index === 0 ? "start" : index === allValues.length - 1 ? "end" : "middle";
+    return `<text class="chart-x-label" x="${x(index)}" y="${plot.bottom + 27}" text-anchor="${anchor}">${formatDate(dayDate(offset))}</text>`;
   }).join("");
   const historyArea = `${historyLine} L ${historyPoints.at(-1).x} ${base} L ${historyPoints[0].x} ${base} Z`;
   const forecastArea = `${forecastLine} L ${forecastPoints.at(-1).x} ${base} L ${historyPoints.at(-1).x} ${base} Z`;
