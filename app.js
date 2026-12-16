@@ -198,11 +198,8 @@ function renderChart(values, predictions) {
   chartPredictions = predictions;
   const shown = values.slice(-state.days);
   const historyStart = values.length - shown.length;
-  const isMobile = window.matchMedia("(max-width: 600px)").matches;
-  chart.setAttribute("viewBox", isMobile ? "0 0 360 240" : "0 0 960 310");
-  const plot = isMobile
-    ? { left: 38, right: 348, top: 18, bottom: 190 }
-    : { left: 48, right: 936, top: 20, bottom: 258 };
+  chart.setAttribute("viewBox", "0 0 960 310");
+  const plot = { left: 48, right: 936, top: 20, bottom: 258 };
   const allValues = [...shown, ...predictions];
   const max = Math.max(50, Math.ceil(Math.max(...allValues) / 10) * 10 + 10);
   const x = (index) => plot.left + (plot.right - plot.left) * index / (allValues.length - 1);
@@ -218,7 +215,7 @@ function renderChart(values, predictions) {
     const position = y(tick);
     return `<line class="chart-grid" x1="${plot.left}" y1="${position}" x2="${plot.right}" y2="${position}"/><text class="chart-y-label" x="${plot.left - 12}" y="${position + 3}" text-anchor="end">${tick}</text>`;
   }).join("");
-  const labelCount = isMobile ? 3 : 6;
+  const labelCount = 6;
   const labelIndexes = new Set(Array.from({ length: labelCount }, (_, index) =>
     Math.round(index * (allValues.length - 1) / (labelCount - 1))
   ));

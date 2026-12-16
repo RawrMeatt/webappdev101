@@ -202,14 +202,8 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
   .range-button { flex: 1; }
   .legend { margin-top: 17px; gap: 11px; font-size: 10px; }
   .forecast-horizon { font-size: 9px; }
-  .chart-wrap { height: auto; aspect-ratio: 360 / 240; margin-top: 13px; width: 100%; overflow: hidden; }
-  #trend-chart { display: block; width: 100%; height: 100%; }
-  .chart-y-label { font-size: 10px; }
-  .chart-x-label { font-size: 8px; }
-  .chart-history-line,
-  .chart-forecast-line { stroke-width: 4; }
-  .chart-point { r: 5; }
-  .chart-forecast-point { r: 5.5; }
+  .chart-wrap { height: 310px; margin-top: 13px; width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  #trend-chart { display: block; width: 960px; min-width: 960px; height: 310px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
   .section-heading h2 { font-size: 18px; }
   .forecast-grid { grid-template-columns: 1fr; gap: 9px; }
