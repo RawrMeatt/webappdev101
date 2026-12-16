@@ -215,11 +215,22 @@ function renderChart(values, predictions) {
     const position = y(tick);
     return `<line class="chart-grid" x1="${plot.left}" y1="${position}" x2="${plot.right}" y2="${position}"/><text class="chart-y-label" x="${plot.left - 12}" y="${position + 3}" text-anchor="end">${tick}</text>`;
   }).join("");
-  const labelCount = 6;
-  const labelIndexes = new Set(Array.from({ length: labelCount }, (_, index) =>
+  const labelCount = state.days >= 30 ? 5 : state.days >= 14 ? 6 : 4;
+  const labelIndexes = Array.from({ length: labelCount }, (_, index) =>
     Math.round(index * (allValues.length - 1) / (labelCount - 1))
-  ));
-  const labels = allValues.map((_, index) => index).filter((index) => labelIndexes.has(index)).map((index) => {
+  );
+  const spacedLabelIndexes = [labelIndexes[0]];
+  labelIndexes.slice(1, -1).forEach((index) => {
+    const lastIndex = spacedLabelIndexes.at(-1);
+    if (x(index) - x(lastIndex) >= 110) spacedLabelIndexes.push(index);
+  });
+  const lastIndex = allValues.length - 1;
+  if (x(lastIndex) - x(spacedLabelIndexes.at(-1)) >= 110) {
+    spacedLabelIndexes.push(lastIndex);
+  } else {
+    spacedLabelIndexes.splice(-1, 1, lastIndex);
+  }
+  const labels = spacedLabelIndexes.map((index) => {
     const offset = index < shown.length ? historyStart + index - 29 : index - shown.length + 1;
     const anchor = index === 0 ? "start" : index === allValues.length - 1 ? "end" : "middle";
     return `<text class="chart-x-label" x="${x(index)}" y="${plot.bottom + 27}" text-anchor="${anchor}">${formatDate(dayDate(offset))}</text>`;
