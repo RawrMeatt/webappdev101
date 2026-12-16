@@ -50,26 +50,21 @@
             <p class="intro-copy">เช็กค่าฝุ่นย้อนหลัง พร้อมดูแนวโน้ม PM2.5 ล่วงหน้า 3 วัน</p>
           </div>
           <div class="location-controls" aria-label="เลือกพื้นที่พยากรณ์">
-            <div class="location-select">
+            <label class="location-select">
               <span class="select-caption">จังหวัด</span>
               <span class="select-control">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg>
-                <strong>พะเยา</strong>
+                <select id="province-select" aria-label="เลือกจังหวัด">
+                  <option value="พะเยา">พะเยา</option>
+                  <option value="ชลบุรี">ชลบุรี</option>
+                </select>
+                <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
-            </div>
+            </label>
             <label class="location-select">
               <span class="select-caption">อำเภอ</span>
               <span class="select-control">
                 <select id="district-select" aria-label="เลือกอำเภอ">
-                  <option value="mueang">อำเภอเมืองพะเยา</option>
-                  <option value="chun">อำเภอจุน</option>
-                  <option value="chiang_kham">อำเภอเชียงคำ</option>
-                  <option value="chiang_muan">อำเภอเชียงม่วน</option>
-                  <option value="dok_khamtai">อำเภอดอกคำใต้</option>
-                  <option value="pong">อำเภอปง</option>
-                  <option value="mae_chai">อำเภอแม่ใจ</option>
-                  <option value="phu_sang">อำเภอภูซาง</option>
-                  <option value="phu_kamyao">อำเภอภูกามยาว</option>
                 </select>
                 <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
@@ -173,7 +168,7 @@
 
       <footer class="footer">
         <div class="footer-brand"><span class="footer-mark">PM</span><span>ฝุ่นวันนี้</span></div>
-        <p>ข้อมูลจากแบบจำลองอากาศศาสตร์ Open-Meteo ไม่ใช่ค่าจากสถานีตรวจวัดสนามกีฬาจังหวัดพะเยาโดยตรง</p>
+        <p>ข้อมูลจากแบบจำลองคุณภาพอากาศ Open-Meteo ตามพิกัดอำเภอที่เลือก ไม่ใช่ค่าจากสถานีตรวจวัดภาคพื้นดินโดยตรง</p>
         <button type="button" class="about-button" id="about-button">เกี่ยวกับข้อมูล <span aria-hidden="true">↗</span></button>
       </footer>
     </div>
@@ -182,8 +177,8 @@
         <button class="dialog-close" aria-label="ปิด">×</button>
         <span class="dialog-kicker">เกี่ยวกับการพยากรณ์</span>
         <h2>ข้อมูลสาธิตสำหรับต้นแบบ</h2>
-        <p>เว็บไซต์ดึงข้อมูลคุณภาพอากาศจริงจาก Open-Meteo Air Quality API ตามพิกัดอำเภอในจังหวัดพะเยา</p>
-        <p>ข้อมูลและค่าคาดการณ์เป็นข้อมูลแบบจำลองเชิงอากาศวิทยา ไม่ได้มาจากเครื่องตรวจวัดที่ตั้งอยู่ตรงสถานีใกล้สนามกีฬาจังหวัดพะเยา จึงไม่ใช่คำเตือนด้านสุขภาพอย่างเป็นทางการ</p>
+        <p>เว็บไซต์ดึงข้อมูลคุณภาพอากาศจาก Open-Meteo Air Quality API ตามพิกัดอำเภอในจังหวัดพะเยาและจังหวัดชลบุรี</p>
+        <p>ข้อมูลและค่าคาดการณ์เป็นข้อมูลแบบจำลอง ไม่ได้มาจากเครื่องตรวจวัดภาคพื้นดินโดยตรง จึงไม่ใช่คำเตือนด้านสุขภาพอย่างเป็นทางการ</p>
         <button class="dialog-done" type="submit">เข้าใจแล้ว</button>
       </form>
     </dialog>

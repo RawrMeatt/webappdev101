@@ -1,16 +1,27 @@
 const districtDefinitions = {
-  mueang: { name: "อำเภอเมืองพะเยา", latitude: 19.1664, longitude: 99.9019 },
-  chun: { name: "อำเภอจุน", latitude: 19.3328, longitude: 100.1318 },
-  chiang_kham: { name: "อำเภอเชียงคำ", latitude: 19.5638, longitude: 100.3009 },
-  chiang_muan: { name: "อำเภอเชียงม่วน", latitude: 18.9242, longitude: 100.2459 },
-  dok_khamtai: { name: "อำเภอดอกคำใต้", latitude: 19.1613, longitude: 99.9953 },
-  pong: { name: "อำเภอปง", latitude: 19.1494, longitude: 100.2776 },
-  mae_chai: { name: "อำเภอแม่ใจ", latitude: 19.3431, longitude: 99.8149 },
-  phu_sang: { name: "อำเภอภูซาง", latitude: 19.5635, longitude: 100.4498 },
-  phu_kamyao: { name: "อำเภอภูกามยาว", latitude: 19.1969, longitude: 99.9697 }
+  mueang_phayao: { name: "อำเภอเมืองพะเยา", province: "พะเยา", latitude: 19.1664, longitude: 99.9019 },
+  chun: { name: "อำเภอจุน", province: "พะเยา", latitude: 19.3328, longitude: 100.1318 },
+  chiang_kham: { name: "อำเภอเชียงคำ", province: "พะเยา", latitude: 19.5638, longitude: 100.3009 },
+  chiang_muan: { name: "อำเภอเชียงม่วน", province: "พะเยา", latitude: 18.9242, longitude: 100.2459 },
+  dok_khamtai: { name: "อำเภอดอกคำใต้", province: "พะเยา", latitude: 19.1613, longitude: 99.9953 },
+  pong: { name: "อำเภอปง", province: "พะเยา", latitude: 19.1494, longitude: 100.2776 },
+  mae_chai: { name: "อำเภอแม่ใจ", province: "พะเยา", latitude: 19.3431, longitude: 99.8149 },
+  phu_sang: { name: "อำเภอภูซาง", province: "พะเยา", latitude: 19.5635, longitude: 100.4498 },
+  phu_kamyao: { name: "อำเภอภูกามยาว", province: "พะเยา", latitude: 19.1969, longitude: 99.9697 },
+  mueang_chonburi: { name: "อำเภอเมืองชลบุรี", province: "ชลบุรี", latitude: 13.3622, longitude: 100.98345 },
+  ban_bueng: { name: "อำเภอบ้านบึง", province: "ชลบุรี", latitude: 13.31191, longitude: 101.11271 },
+  nong_yai: { name: "อำเภอหนองใหญ่", province: "ชลบุรี", latitude: 13.15415, longitude: 101.37206 },
+  bang_lamung: { name: "อำเภอบางละมุง", province: "ชลบุรี", latitude: 13.04704, longitude: 100.92891 },
+  phan_thong: { name: "อำเภอพานทอง", province: "ชลบุรี", latitude: 13.46997, longitude: 101.0931 },
+  phanat_nikhom: { name: "อำเภอพนัสนิคม", province: "ชลบุรี", latitude: 13.44655, longitude: 101.18454 },
+  si_racha: { name: "อำเภอศรีราชา", province: "ชลบุรี", latitude: 13.17283, longitude: 100.93159 },
+  ko_sichang: { name: "อำเภอเกาะสีชัง", province: "ชลบุรี", latitude: 13.14991, longitude: 100.81061 },
+  sattahip: { name: "อำเภอสัตหีบ", province: "ชลบุรี", latitude: 12.66629, longitude: 100.90179 },
+  bo_thong: { name: "อำเภอบ่อทอง", province: "ชลบุรี", latitude: 13.27886, longitude: 101.44187 },
+  ko_chan: { name: "อำเภอเกาะจันทร์", province: "ชลบุรี", latitude: 13.41595, longitude: 101.33489 }
 };
 
-const state = { district: "mueang", days: 14, tableMode: "combined", tableRows: [], lastUpdate: null };
+const state = { province: "พะเยา", district: "mueang_phayao", days: 14, tableMode: "combined", tableRows: [], lastUpdate: null };
 const $ = (selector) => document.querySelector(selector);
 const chart = $("#trend-chart");
 const tooltip = $("#chart-tooltip");
@@ -87,7 +98,8 @@ async function fetchDistrictAirQuality(district) {
     if (!daily.has(dateKey)) daily.set(dateKey, []);
     daily.get(dateKey).push(item.value);
   });
-  const historical = [...daily.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-30).map(([, values]) =>
+  const historicalEntries = [...daily.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-30);
+  const historical = historicalEntries.map(([, values]) =>
     Math.round(values.reduce((sum, value) => sum + value, 0) / values.length * 10) / 10
   );
 
@@ -98,11 +110,24 @@ async function fetchDistrictAirQuality(district) {
     if (!forecastDaily.has(dateKey)) forecastDaily.set(dateKey, []);
     forecastDaily.get(dateKey).push(item.value);
   });
-  const predictions = [...forecastDaily.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(0, 3).map(([, values]) =>
+  const forecastEntries = [...forecastDaily.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(0, 3);
+  const predictions = forecastEntries.map(([, values]) =>
     Math.round(values.reduce((sum, value) => sum + value, 0) / values.length)
   );
 
-  return { historical, predictions, current, source: "Open-Meteo Air Quality" };
+  return {
+    historical,
+    historicalDates: historicalEntries.map(([date]) => date),
+    predictions,
+    predictionDates: forecastEntries.map(([date]) => date),
+    current,
+    source: "Open-Meteo Air Quality"
+  };
+}
+
+function dateFromKey(dateKey) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(year, month - 1, day, 12);
 }
 
 function forecast(values) {
@@ -225,10 +250,10 @@ function hideTooltip() {
 
 function renderDataTable() {
   const district = districtDefinitions[state.district];
-  const filteredRows = state.tableRows.filter((row) => state.tableMode === "combined" || row.kindKey === state.tableMode);
+  const filteredRows = getVisibleTableRows();
   const body = $("#pm-table-body");
 
-  $("#table-source").textContent = `${district.name}, จังหวัดพะเยา · Open-Meteo`;
+  $("#table-source").textContent = `${district.name}, จังหวัด${district.province} · Open-Meteo`;
   if (!filteredRows.length) {
     body.innerHTML = `<tr><td colspan="5" class="table-error">ไม่มีข้อมูลในหมวดนี้</td></tr>`;
     return;
@@ -247,9 +272,15 @@ function renderDataTable() {
   }).join("");
 }
 
+function getVisibleTableRows() {
+  return state.tableRows
+    .filter((row) => state.tableMode === "combined" || row.kindKey === state.tableMode)
+    .sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+}
+
 function exportTableCsv() {
   const district = districtDefinitions[state.district];
-  const rows = state.tableRows.filter((row) => state.tableMode === "combined" || row.kindKey === state.tableMode);
+  const rows = getVisibleTableRows();
   const csvRows = [["พื้นที่", "วันที่", "ประเภท", "PM2.5 (µg/m3)", "ระดับคุณภาพอากาศ"]];
   rows.forEach((row) => {
     csvRows.push([district.name, row.date, row.kindKey === "forecast" ? "พยากรณ์" : "ย้อนหลัง", String(row.value), airQuality(row.value).label]);
@@ -264,26 +295,29 @@ function exportTableCsv() {
 
 async function update() {
   const district = districtDefinitions[state.district];
-  $("#chart-location").textContent = `${district.name}, จังหวัดพะเยา · กำลังดึงข้อมูลจริง`;
+  $("#chart-location").textContent = `${district.name}, จังหวัด${district.province} · กำลังดึงข้อมูลจริง`;
   $("#current-value").innerHTML = `— <span>µg/m³</span>`;
   $("#current-status").textContent = "กำลังดึงข้อมูล";
 
   try {
     const data = await fetchDistrictAirQuality(district);
-    $("#chart-location").textContent = `${district.name}, จังหวัดพะเยา · ข้อมูลจริงจาก ${data.source}`;
+    $("#chart-location").textContent = `${district.name}, จังหวัด${district.province} · ข้อมูลจริงจาก ${data.source}`;
     renderSummary(data.historical.length ? [...data.historical, data.current] : [data.current], data.predictions);
     renderForecast(data.historical.length ? [...data.historical, data.current] : [data.current], data.predictions);
     renderChart(data.historical.length ? data.historical.slice(-state.days) : [data.current], data.predictions);
 
+    const historyStart = Math.max(0, data.historical.length - state.days);
     const shownHistorical = data.historical.slice(-state.days);
     state.tableRows = [
       ...shownHistorical.map((value, index) => ({
-        date: formatDate(dayDate(index - shownHistorical.length), { weekday: "short", day: "numeric", month: "short" }),
+        dateKey: data.historicalDates[historyStart + index],
+        date: formatDate(dateFromKey(data.historicalDates[historyStart + index]), { weekday: "short", day: "numeric", month: "short" }),
         value,
         kindKey: "history"
       })),
       ...data.predictions.map((value, index) => ({
-        date: formatDate(dayDate(index + 1), { weekday: "short", day: "numeric", month: "short" }),
+        dateKey: data.predictionDates[index],
+        date: formatDate(dateFromKey(data.predictionDates[index]), { weekday: "short", day: "numeric", month: "short" }),
         value,
         kindKey: "forecast"
       }))
@@ -292,7 +326,7 @@ async function update() {
     state.lastUpdate = new Date();
     $("#live-update-label").textContent = `อัปเดต ${new Intl.DateTimeFormat("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(state.lastUpdate)} น.`;
   } catch (error) {
-    $("#chart-location").textContent = `${district.name}, จังหวัดพะเยา · ไม่สามารถดึงข้อมูล`;
+    $("#chart-location").textContent = `${district.name}, จังหวัด${district.province} · ไม่สามารถดึงข้อมูล`;
     $("#current-status").textContent = "ดึงข้อมูลไม่สำเร็จ";
     $("#current-status").style.color = "#be5e5e";
     $("#current-status").style.backgroundColor = "#be5e5e18";
@@ -302,15 +336,38 @@ async function update() {
 }
 
 const districtSelect = $("#district-select");
+const provinceSelect = $("#province-select");
+
+function populateDistricts(province) {
+  const districts = Object.entries(districtDefinitions).filter(([, district]) => district.province === province);
+  districtSelect.replaceChildren(...districts.map(([key, district]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = district.name;
+    return option;
+  }));
+  state.district = districts[0][0];
+}
+
+populateDistricts(state.province);
+
+provinceSelect.addEventListener("change", (event) => {
+  state.province = event.target.value;
+  populateDistricts(state.province);
+  update();
+});
+
 districtSelect.addEventListener("change", (event) => {
   state.district = event.target.value;
   update();
 });
 
-districtSelect.closest(".select-control")?.addEventListener("click", (event) => {
-  if (event.target !== districtSelect && typeof districtSelect.showPicker === "function") {
-    districtSelect.showPicker();
-  }
+document.querySelectorAll(".location-controls select").forEach((select) => {
+  select.closest(".select-control")?.addEventListener("click", (event) => {
+    if (event.target !== select && typeof select.showPicker === "function") {
+      select.showPicker();
+    }
+  });
 });
 
 document.querySelectorAll(".range-button").forEach((button) => {
