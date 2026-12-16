@@ -157,7 +157,6 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
 .table-type-tabs { display: inline-flex; padding: 3px; border: 1px solid #e7ebe5; border-radius: 8px; background: #f7f8f5; }
 .table-tab { border: 0; border-radius: 6px; background: transparent; color: #819087; padding: 7px 11px; font-size: 11px; }
 .table-tab.active { background: var(--white); color: var(--green); box-shadow: 0 1px 5px rgba(39, 68, 54, .08); font-weight: 700; }
-.table-export { border: 1px solid #dce5de; border-radius: 8px; background: var(--white); color: var(--green); padding: 8px 11px; font-size: 11px; }
 .table-scroll { overflow-x: auto; border: 1px solid #edf0ec; border-radius: 8px; }
 .pm-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 11px; }
 .pm-table th { background: #f7f9f5; color: #718078; text-align: left; font-weight: 700; }
@@ -203,8 +202,14 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
   .range-button { flex: 1; }
   .legend { margin-top: 17px; gap: 11px; font-size: 10px; }
   .forecast-horizon { font-size: 9px; }
-  .chart-wrap { height: 205px; margin-top: 13px; width: 100%; overflow: hidden; }
+  .chart-wrap { height: 270px; margin-top: 13px; width: 100%; overflow: hidden; }
   #trend-chart { width: 100%; height: 100%; }
+  .chart-y-label { font-size: 10px; }
+  .chart-x-label { font-size: 9px; }
+  .chart-history-line,
+  .chart-forecast-line { stroke-width: 4; }
+  .chart-point { r: 5; }
+  .chart-forecast-point { r: 5.5; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
   .section-heading h2 { font-size: 18px; }
   .forecast-grid { grid-template-columns: 1fr; gap: 9px; }
@@ -219,7 +224,6 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
   .table-toolbar { align-items: stretch; flex-direction: column; }
   .table-type-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
   .table-tab { padding-inline: 6px; }
-  .table-export { width: 100%; }
   .pm-table { display: block; width: 100%; min-width: 0; }
   .pm-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .pm-table tbody { display: block; }

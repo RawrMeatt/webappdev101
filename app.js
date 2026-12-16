@@ -194,7 +194,11 @@ function svgPath(points) {
 function renderChart(values, predictions) {
   const shown = values.slice(-state.days);
   const historyStart = values.length - shown.length;
-  const plot = { left: 48, right: 936, top: 20, bottom: 258 };
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  chart.setAttribute("viewBox", isMobile ? "0 0 360 270" : "0 0 960 310");
+  const plot = isMobile
+    ? { left: 38, right: 348, top: 18, bottom: 220 }
+    : { left: 48, right: 936, top: 20, bottom: 258 };
   const allValues = [...shown, ...predictions];
   const max = Math.max(50, Math.ceil(Math.max(...allValues) / 10) * 10 + 10);
   const x = (index) => plot.left + (plot.right - plot.left) * index / (allValues.length - 1);
@@ -210,7 +214,7 @@ function renderChart(values, predictions) {
     const position = y(tick);
     return `<line class="chart-grid" x1="${plot.left}" y1="${position}" x2="${plot.right}" y2="${position}"/><text class="chart-y-label" x="${plot.left - 12}" y="${position + 3}" text-anchor="end">${tick}</text>`;
   }).join("");
-  const labels = allValues.map((_, index) => index).filter((index) => index === 0 || index === shown.length - 1 || index === allValues.length - 1 || (state.days >= 14 && index % 4 === 0)).map((index) => {
+  const labels = allValues.map((_, index) => index).filter((index) => index === 0 || index === shown.length - 1 || index === allValues.length - 1 || (isMobile ? index % 5 === 0 : state.days >= 14 && index % 4 === 0)).map((index) => {
     const offset = index < shown.length ? historyStart + index - 29 : index - shown.length + 1;
     return `<text class="chart-x-label" x="${x(index)}" y="${plot.bottom + 27}" text-anchor="middle">${formatDate(dayDate(offset))}</text>`;
   }).join("");
@@ -276,21 +280,6 @@ function getVisibleTableRows() {
   return state.tableRows
     .filter((row) => state.tableMode === "combined" || row.kindKey === state.tableMode)
     .sort((a, b) => b.dateKey.localeCompare(a.dateKey));
-}
-
-function exportTableCsv() {
-  const district = districtDefinitions[state.district];
-  const rows = getVisibleTableRows();
-  const csvRows = [["พื้นที่", "วันที่", "ประเภท", "PM2.5 (µg/m3)", "ระดับคุณภาพอากาศ"]];
-  rows.forEach((row) => {
-    csvRows.push([district.name, row.date, row.kindKey === "forecast" ? "พยากรณ์" : "ย้อนหลัง", String(row.value), airQuality(row.value).label]);
-  });
-  const csv = csvRows.map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
-  link.download = `PM25-${district.name}.csv`;
-  link.click();
-  URL.revokeObjectURL(link.href);
 }
 
 async function update() {
@@ -394,7 +383,6 @@ document.querySelectorAll(".table-tab").forEach((button) => {
   });
 });
 
-$("#table-export").addEventListener("click", exportTableCsv);
 $("#about-button").addEventListener("click", () => $("#about-dialog").showModal());
 $("#today-label").textContent = fullDate(new Date());
 update();
