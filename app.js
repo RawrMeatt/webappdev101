@@ -25,6 +25,7 @@ const state = { province: "พะเยา", district: "mueang_phayao", days: 14
 const $ = (selector) => document.querySelector(selector);
 const chart = $("#trend-chart");
 const tooltip = $("#chart-tooltip");
+const yAxis = $("#chart-y-axis");
 let chartValues = [];
 let chartPredictions = [];
 
@@ -214,6 +215,10 @@ function renderChart(values, predictions) {
   const grid = yTicks.map((tick) => {
     const position = y(tick);
     return `<line class="chart-grid" x1="${plot.left}" y1="${position}" x2="${plot.right}" y2="${position}"/><text class="chart-y-label" x="${plot.left - 12}" y="${position + 3}" text-anchor="end">${tick}</text>`;
+  }).join("");
+  yAxis.innerHTML = yTicks.map((tick) => {
+    const position = y(tick);
+    return `<span style="top:${position}px">${tick}</span>`;
   }).join("");
   const labelCount = state.days >= 30 ? 5 : state.days >= 14 ? 6 : 4;
   const labelIndexes = Array.from({ length: labelCount }, (_, index) =>
