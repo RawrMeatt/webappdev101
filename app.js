@@ -218,7 +218,15 @@ function renderChart(values, predictions) {
     const position = y(tick);
     return `<line class="chart-grid" x1="${plot.left}" y1="${position}" x2="${plot.right}" y2="${position}"/><text class="chart-y-label" x="${plot.left - 12}" y="${position + 3}" text-anchor="end">${tick}</text>`;
   }).join("");
-  const labels = allValues.map((_, index) => index).filter((index) => index === 0 || index === shown.length - 1 || index === allValues.length - 1 || (isMobile ? index % 5 === 0 : state.days >= 14 && index % 4 === 0)).map((index) => {
+  const mobileLabelIndexes = new Set([
+    0,
+    Math.floor((shown.length - 1) / 2),
+    shown.length - 1,
+    allValues.length - 1
+  ]);
+  const labels = allValues.map((_, index) => index).filter((index) => isMobile
+    ? mobileLabelIndexes.has(index)
+    : index === 0 || index === shown.length - 1 || index === allValues.length - 1 || (state.days >= 14 && index % 4 === 0)).map((index) => {
     const offset = index < shown.length ? historyStart + index - 29 : index - shown.length + 1;
     return `<text class="chart-x-label" x="${x(index)}" y="${plot.bottom + 27}" text-anchor="middle">${formatDate(dayDate(offset))}</text>`;
   }).join("");
