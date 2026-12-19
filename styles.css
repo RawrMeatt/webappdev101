@@ -57,6 +57,7 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
 .location-controls { display: flex; align-items: flex-end; gap: 10px; }
 .location-select { min-width: 222px; }
 .location-controls .location-select:last-child { min-width: 190px; }
+.location-controls .location-select.language-select { min-width: 130px; }
 .select-caption { display: block; font-size: 10px; color: #87918c; margin: 0 0 6px 3px; }
 .select-control { display: flex; height: 44px; align-items: center; gap: 9px; padding: 0 12px; background: var(--white); border: 1px solid #e6ebe5; border-radius: 9px; box-shadow: 0 2px 6px rgba(39, 68, 54, .025); }
 .select-control > svg:first-child { width: 19px; color: var(--green); flex: 0 0 auto; }
@@ -136,6 +137,7 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
 .forecast-concentration { color: var(--ink); font: 600 18px/1.15 "DM Sans", "Noto Sans Thai", sans-serif; margin: 0; }
 .forecast-concentration small { color: #9aa49e; font: 400 9px "Noto Sans Thai", sans-serif; }
 .forecast-status { margin-top: 4px; color: #688e72; font-size: 10px; }
+.forecast-weather-text { margin: 4px 0 0; color: #9aa49e; font-size: 9px; }
 .forecast-trend { color: #8c9891; font-size: 10px; text-align: right; white-space: nowrap; }
 .footer { min-height: 68px; border-top: 1px solid #e5e9e3; display: flex; align-items: center; gap: 15px; color: #929d96; font-size: 10px; }
 .footer-brand { display: flex; flex: 0 0 auto; gap: 6px; align-items: center; color: #708079; font-size: 10px; font-weight: 600; }
@@ -160,7 +162,7 @@ h1 { margin-bottom: 8px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -.
 .table-tab { border: 0; border-radius: 6px; background: transparent; color: #819087; padding: 7px 11px; font-size: 11px; }
 .table-tab.active { background: var(--white); color: var(--green); box-shadow: 0 1px 5px rgba(39, 68, 54, .08); font-weight: 700; }
 .table-scroll { overflow-x: auto; border: 1px solid #edf0ec; border-radius: 8px; }
-.pm-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 11px; }
+.pm-table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 11px; }
 .pm-table th { background: #f7f9f5; color: #718078; text-align: left; font-weight: 700; }
 .pm-table th, .pm-table td { padding: 12px 14px; border-bottom: 1px solid #edf0ec; }
 .pm-table tbody tr:last-child td { border-bottom: 0; }
